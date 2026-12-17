@@ -380,6 +380,19 @@ function createSafeBeatService(options = {}) {
       return;
     }
 
+    let rawPathname;
+    try {
+      rawPathname = decodeURIComponent((req.url || '/').split('?')[0]);
+    } catch {
+      sendJson(res, 400, { error: 'Bad request' });
+      return;
+    }
+
+    if (rawPathname.includes('\\') || rawPathname.split('/').includes('..')) {
+      sendJson(res, 403, { error: 'Forbidden' });
+      return;
+    }
+
     const parsedUrl = new URL(req.url || '/', 'http://localhost');
     const pathname = decodeURIComponent(parsedUrl.pathname);
 

@@ -195,8 +195,11 @@ test('HTTP handler serves dashboard, enforces read-only API, and blocks path tra
   assert.match(jsRes.headers['content-type'], /application\/javascript/);
 
   const normalizedTraversalRes = await invokeHandler(service, 'GET', '/../server.js');
-  assert.equal(normalizedTraversalRes.statusCode, 404);
+  assert.equal(normalizedTraversalRes.statusCode, 403);
 
   const backslashTraversalRes = await invokeHandler(service, 'GET', '/..%5cserver.js');
   assert.equal(backslashTraversalRes.statusCode, 403);
+
+  const missingFileRes = await invokeHandler(service, 'GET', '/missing-file.js');
+  assert.equal(missingFileRes.statusCode, 404);
 });
