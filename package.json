@@ -1,0 +1,23 @@
+{
+  "name": "safebeat-dashboard",
+  "version": "1.0.0",
+  "description": "SafeBeat – Smart Heart Monitoring System public telemetry dashboard with secure Blynk Cloud API proxy",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/server.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "safebeat",
+    "blynk",
+    "iot",
+    "heart-rate",
+    "spo2",
+    "health-monitoring"
+  ],
+  "license": "MIT"
+}

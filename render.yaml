@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: safebeat-dashboard
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: BLYNK_AUTH_TOKEN
+        sync: false
+      - key: BLYNK_SERVER
+        value: blynk.cloud
+      - key: CACHE_TTL_MS
+        value: "3000"
+      - key: POLL_INTERVAL_MS
+        value: "5000"
